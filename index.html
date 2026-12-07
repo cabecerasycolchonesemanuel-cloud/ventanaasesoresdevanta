@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263a30">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Portal interno para asesores de venta de Camas y Colchones Emanuel.">
+  <title>Portal de asesores | Camas y Colchones Emanuel</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202921;
+      --muted: #748078;
+      --paper: #f5f6f2;
+      --white: #fff;
+      --green: #304a3b;
+      --green-dark: #23392d;
+      --sage: #e7ede6;
+      --line: #e6e9e3;
+      --red: #a63e36;
+      --gold: #a47a43;
+      --shadow: 0 16px 42px rgba(37, 48, 39, .09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+    .setup-screen, .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(201, 218, 198, .35), transparent 35%),
+        var(--paper);
+    }
+    .auth-card, .setup-card {
+      width: min(100%, 440px);
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.4px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 41px;
+      height: 41px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+    }
+    .brand-mark svg { width: 22px; height: 22px; }
+    h1, h2, h3 { margin-top: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    .auth-card h1, .setup-card h1 { margin-bottom: 7px; font-size: 32px; letter-spacing: -.8px; }
+    .intro { margin: 0 0 25px; color: var(--muted); font-size: 13px; }
+    .label { display: block; margin: 0 0 6px; color: #475248; font-size: 12px; font-weight: 700; }
+    .field { margin-bottom: 15px; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #dfe3dd;
+      border-radius: 6px;
+      outline: none;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(48, 74, 59, .1); }
+    textarea { min-height: 88px; resize: vertical; }
+    .button {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    .button:hover { background: var(--green-dark); }
+    .button:active { transform: translateY(1px); }
+    .button:disabled { opacity: .6; cursor: wait; }
+    .button svg { width: 17px; height: 17px; }
+    .button-block { width: 100%; }
+    .button-light { border-color: var(--line); background: white; color: var(--green); }
+    .button-light:hover { background: var(--sage); }
+    .auth-note { margin: 17px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
+    .auth-link {
+      display: inline;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--green);
+      font-size: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .notice {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border: 1px solid #ead9b9;
+      border-radius: 6px;
+      background: #fff8e9;
+      color: #72531f;
+      font-size: 12px;
+    }
+    .setup-card { width: min(100%, 510px); }
+    .setup-card code {
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: #eff2ed;
+      color: #34493a;
+      font-size: 12px;
+    }
+    .setup-card ol { padding-left: 20px; color: #48534b; font-size: 13px; }
+    .setup-card li { margin: 9px 0; }
+    .setup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .setup-actions a { flex: 1; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 248px 1fr; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 23px 15px;
+      border-right: 1px solid var(--line);
+      background: var(--white);
+    }
+    .sidebar .brand { margin: 0 8px 31px; font-size: 16px; }
+    .sidebar .brand-mark { width: 36px; height: 36px; }
+    .side-label { margin: 0 10px 10px; color: #9aa39c; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #5d675f;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .nav-button:hover { background: #f4f6f2; color: var(--green); }
+    .nav-button.active { background: var(--sage); color: var(--green); }
+    .nav-button svg { width: 17px; height: 17px; }
+    .sidebar-bottom { margin-top: auto; }
+    .store-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .store-link:hover { background: var(--sage); }
+    .user-box { display: flex; align-items: center; gap: 10px; padding: 12px 7px 0; border-top: 1px solid var(--line); }
+    .user-icon { display: grid; width: 35px; height: 35px; flex: none; place-items: center; border-radius: 50%; background: var(--sage); color: var(--green); }
+    .user-icon svg { width: 18px; height: 18px; }
+    .user-info { min-width: 0; flex: 1; }
+    .user-info strong { display: block; overflow: hidden; color: var(--ink); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .user-info span { color: var(--muted); font-size: 10px; }
+    .signout {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      flex: none;
+      place-items: center;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: #69736b;
+      cursor: pointer;
+    }
+    .signout:hover { background: #fcebea; color: var(--red); }
+    .signout svg { width: 16px; height: 16px; }
+    .main { min-width: 0; padding: 30px clamp(20px, 4vw, 53px) 48px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 29px; }
+    .page-kicker { margin: 0 0 3px; color: var(--muted); font-size: 11px; }
+    .topline h1 { margin: 0; font-size: 29px; letter-spacing: -.5px; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .today { color: var(--muted); font-size: 11px; }
+    .icon-button { display: none; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 23px; }
+    .stat {
+      min-width: 0;
+      padding: 17px 17px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+    .stat-label { display: flex; align-items: center; justify-content: space-between; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .stat-icon { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 6px; background: var(--sage); color: var(--green); }
+    .stat-icon svg { width: 16px; height: 16px; }
+    .stat strong { display: block; margin-top: 12px; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 500; line-height: 1.15; }
+    .stat small { display: block; margin-top: 4px; color: #9aa29b; font-size: 10px; }
+    .panel {
+      margin-bottom: 21px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px 19px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font-size: 19px; }
+    .panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 11px 16px; background: #fafbf9; color: #858f87; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    td { padding: 12px 16px; border-top: 1px solid #f0f1ee; color: #404b42; font-size: 11px; vertical-align: middle; }
+    td:first-child { color: var(--ink); font-weight: 700; }
+    .empty { padding: 37px 20px; color: var(--muted); text-align: center; font-size: 12px; }
+    .empty strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13px; }
+    .status {
+      min-height: 24px;
+      padding: 4px 8px;
+      border: 1px solid #e6e9e3;
+      border-radius: 999px;
+      background: #f7f8f6;
+      color: #647068;
+      font-size: 10px;
+    }
+    .status:focus { outline: 2px solid rgba(48,74,59,.25); }
+    .status-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #f1f3ef; color: #58645a; font-size: 10px; white-space: nowrap; }
+    .delete-row { padding: 4px 7px; border: 0; border-radius: 4px; background: transparent; color: #9aa19b; font-size: 10px; cursor: pointer; }
+    .delete-row:hover { background: #fcebea; color: var(--red); }
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding: 18px; }
+    .catalog-card { min-height: 169px; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+    .catalog-tag { color: #78877b; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+    .catalog-card h3 { margin: 8px 0 6px; font-size: 21px; }
+    .catalog-card p { margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+    .catalog-tip { display: block; padding-top: 9px; border-top: 1px solid #eef0ec; color: var(--green); font-size: 10px; font-weight: 650; }
+    .catalog-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .quick-card { display: flex; align-items: center; gap: 13px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: white; color: inherit; text-decoration: none; }
+    .quick-card:hover { border-color: #bfccbf; box-shadow: 0 6px 20px rgba(37,48,39,.06); }
+    .quick-card .stat-icon { width: 37px; height: 37px; }
+    .quick-card strong { display: block; font-size: 12px; }
+    .quick-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .toast {
+      position: fixed;
+      z-index: 20;
+      right: 22px;
+      bottom: 20px;
+      max-width: min(440px, calc(100vw - 32px));
+      padding: 12px 15px;
+      border: 1px solid #cbd9cc;
+      border-radius: 7px;
+      background: #f3faf3;
+      color: #274c30;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+    }
+    .toast.error { border-color: #eacac7; background: #fff5f4; color: #852f2a; }
+    dialog {
+      width: min(100% - 28px, 510px);
+      max-height: min(88vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 25px 90px rgba(21, 31, 23, .28);
+    }
+    dialog::backdrop { background: rgba(26, 36, 29, .45); backdrop-filter: blur(2px); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 23px 15px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font-size: 23px; }
+    .dialog-head p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .close-dialog { width: 30px; height: 30px; border: 0; border-radius: 5px; background: #f4f6f2; color: var(--muted); cursor: pointer; }
+    .dialog-form { padding: 19px 23px 23px; }
+    .dialog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 13px; }
+    .dialog-grid .wide { grid-column: 1 / -1; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 7px; }
+    .mobile-brand { display: none; }
+    @media (max-width: 1000px) {
+      .shell { grid-template-columns: 220px 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .today { display: none; }
+    }
+    @media (max-width: 700px) {
+      .shell { display: block; }
+      .sidebar { position: sticky; z-index: 5; top: 0; width: 100%; height: auto; padding: 9px 13px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .sidebar .brand { display: none; }
+      .sidebar .side-label, .sidebar-bottom { display: none; }
+      .nav { grid-template-columns: repeat(5, 1fr); gap: 3px; }
+      .nav-button { min-height: 43px; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; font-size: 9px; text-align: center; }
+      .nav-button svg { width: 16px; height: 16px; }
+      .main { padding: 22px 16px 36px; }
+      .topline { margin-bottom: 19px; }
+      .topline h1 { font-size: 25px; }
+      .top-actions .button { min-height: 39px; padding: 0 11px; font-size: 10px; }
+      .dashboard-grid { grid-template-columns: 1fr; gap: 9px; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 13px; }
+      .catalog-footer { align-items: flex-start; flex-direction: column; padding: 13px; }
+      .panel-head { padding: 14px; }
+      th, td { padding: 10px 12px; }
+    }
+    @media (max-width: 430px) {
+      .auth-card, .setup-card { padding: 25px 21px; }
+      .stats { gap: 9px; }
+      .stat { padding: 12px; }
+      .stat-label { align-items: flex-start; font-size: 10px; }
+      .stat strong { font-size: 23px; }
+      .topline { align-items: flex-start; }
+      .top-actions .button { width: 40px; min-width: 40px; overflow: hidden; padding: 0; font-size: 0; }
+      .top-actions .button svg { flex: none; }
+      .dialog-form { padding: 16px; }
+      .dialog-head { padding: 18px 16px 13px; }
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section id="setup-screen" class="setup-screen hidden" aria-labelledby="setup-title">
+    <div class="setup-card">
+      <a class="brand" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V9l9-6 9 6v10M5 19v-6h14v6M8 13v-3h8v3M3 19h18"/></svg></span>
+        Camas y Colchones Emanuel
+      </a>
+      <p class="page-kicker">Configuración inicial</p>
+      <h1 id="setup-title">Conecta el portal</h1>
+      <p class="intro">El portal usa Supabase para el inicio de sesión y para compartir la información entre asesores. Completa esta configuración antes de usarlo.</p>
+      <ol>
+        <li>Crea un proyecto en Supabase y ejecuta el archivo <code>supabase/schema.sql</code> en el SQL Editor.</li>
+        <li>En la configuración del proyecto, desactiva el registro público. Invita únicamente a los asesores autorizados desde Authentication → Users.</li>
+        <li>Copia la URL del proyecto y la clave pública <code>publishable</code> (o la antigua <code>anon</code>) en las constantes de configuración dentro de <code>index.html</code>.</li>
+        <li>Publica el portal en una URL separada de la tienda y configúrala como Site URL y redirección permitida en Supabase Auth. No despliegues este archivo encima de la tienda actual.</li>
+      </ol>
+      <div class="notice">Nunca pongas una clave <code>service_role</code> o una clave secreta en el navegador. Las políticas RLS del esquema limitan las tablas a usuarios autenticados.</div>
+      <div class="setup-actions">
+        <a class="button" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Abrir Supabase ↗</a>
+        <a class="button button-light" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/" target="_blank" rel="noopener noreferrer">Ir a la tienda ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="auth-screen" class="auth-screen hidden">
+    <section class="auth-card" aria-labelledby="login-title">
+      <a class="brand" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V9l9-6 9 6v10M5 19v-6h14v6M8 13v-3h8v3M3 19h18"/></svg></span>
+        Camas y Colchones Emanuel
+      </a>
+      <p class="page-kicker">Portal interno de ventas</p>
+      <h1 id="login-title">Bienvenido de vuelta</h1>
+      <p class="intro">Inicia sesión con la cuenta que te proporcionó el administrador.</p>
+      <form id="login-form">
+        <div class="field">
+          <label class="label" for="login-email">Correo de asesor</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="nombre@empresa.com" required>
+        </div>
+        <div class="field">
+          <label class="label" for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        </div>
+        <button id="login-button" class="button button-block" type="submit">Entrar al portal</button>
+      </form>
+      <p class="auth-note">¿Problemas para entrar? <button id="reset-password" class="auth-link" type="button">Restablece tu contraseña</button> o contacta al administrador.</p>
+      <div id="auth-message" class="notice hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <main id="password-screen" class="auth-screen hidden">
+    <section class="auth-card" aria-labelledby="password-title">
+      <a class="brand" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V9l9-6 9 6v10M5 19v-6h14v6M8 13v-3h8v3M3 19h18"/></svg></span>
+        Camas y Colchones Emanuel
+      </a>
+      <p class="page-kicker">Seguridad de la cuenta</p>
+      <h1 id="password-title">Crea tu contraseña</h1>
+      <p class="intro">Define una contraseña segura para terminar de activar tu acceso al portal.</p>
+      <form id="password-form">
+        <div class="field">
+          <label class="label" for="new-password">Nueva contraseña</label>
+          <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="button button-block" type="submit">Guardar contraseña</button>
+      </form>
+      <div id="password-message" class="notice hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="workspace" class="shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="inicio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V9l9-6 9 6v10M5 19v-6h14v6M8 13v-3h8v3M3 19h18"/></svg></span>
+        Camas y Colchones Emanuel
+      </a>
+      <p class="side-label">Espacio de ventas</p>
+      <nav class="nav" aria-label="Navegación del portal">
+        <button class="nav-button active" type="button" data-page="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Resumen</span></button>
+        <button class="nav-button" type="button" data-page="prospectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg><span>Prospectos</span></button>
+        <button class="nav-button" type="button" data-page="cotizaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>Cotizaciones</span></button>
+        <button class="nav-button" type="button" data-page="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 12 3l8 2.5V19L12 21l-8-2V5.5Z"/><path d="M12 3v18M4 9l8 2 8-2"/></svg><span>Catálogo</span></button>
+        <button class="nav-button" type="button" data-page="ventas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg><span>Ventas</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="store-link" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l1 5H3l1-5ZM5 9v11h14V9M9 20v-6h6v6"/></svg>
+          Abrir tienda en línea <span aria-hidden="true">↗</span>
+        </a>
+        <div class="user-box">
+          <span class="user-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>
+          <div class="user-info"><strong id="user-email">Asesor</strong><span>Cuenta autorizada</span></div>
+          <button id="signout-button" class="signout" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topline">
+        <div><p id="page-kicker" class="page-kicker">Panel del equipo</p><h1 id="page-title">Resumen de ventas</h1></div>
+        <div class="top-actions"><span id="today" class="today"></span><button id="add-record" class="button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo registro</span></button></div>
+      </header>
+      <section id="summary-page">
+        <div class="stats">
+          <article class="stat"><div class="stat-label">Prospectos activos <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg></span></div><strong id="stat-leads">—</strong><small>En seguimiento por el equipo</small></article>
+          <article class="stat"><div class="stat-label">Cotizaciones abiertas <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8"/></svg></span></div><strong id="stat-quotes">—</strong><small>Por atender o confirmar</small></article>
+          <article class="stat"><div class="stat-label">Importe de ventas <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg></span></div><strong id="stat-sales">—</strong><small>Importe acumulado</small></article>
+          <article class="stat"><div class="stat-label">Comisiones <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8.5c-.6-.8-1.6-1.2-3-1.2-1.7 0-2.8.8-2.8 2s1.1 1.8 2.8 2.1 2.8.8 2.8 2.1-1.1 2.1-2.9 2.1c-1.5 0-2.7-.5-3.4-1.4M12.9 5.8v12.4"/></svg></span></div><strong id="stat-commission">—</strong><small>Comisiones capturadas</small></article>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><div><h2>Prospectos recientes</h2><p>Seguimiento compartido del equipo de ventas</p></div><button class="button button-light" type="button" data-goto="prospectos">Ver prospectos</button></div>
+          <div id="recent-leads" class="table-scroll"></div>
+        </section>
+        <div class="dashboard-grid">
+          <a class="quick-card" href="#" data-page="cotizaciones"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><span><strong>Crear cotización</strong><small>Registra una propuesta para un cliente</small></span></a>
+          <a class="quick-card" href="#" data-page="ventas"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg></span><span><strong>Registrar una venta</strong><small>Actualiza los resultados del equipo</small></span></a>
+        </div>
+      </section>
+      <section id="catalog-page" class="hidden" aria-label="Catálogo de productos">
+        <div class="panel">
+          <div class="panel-head"><div><h2>Guía rápida para asesorar</h2><p>Opciones de descanso y estilos de cabecera para conversar con tus clientes.</p></div><a class="button button-light" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/" target="_blank" rel="noopener noreferrer">Abrir tienda ↗</a></div>
+          <div class="catalog-grid">
+            <article class="catalog-card"><span class="catalog-tag">COLCHONES · SUAVE</span><h3>Adaptable</h3><p>Se adapta al cuerpo y puede ser una opción cómoda para quien duerme de lado.</p><span class="catalog-tip">Pregunta al cliente cómo suele dormir.</span></article>
+            <article class="catalog-card"><span class="catalog-tag">COLCHONES · MEDIO</span><h3>Equilibrado</h3><p>Una sensación intermedia que puede funcionar para diferentes preferencias de descanso.</p><span class="catalog-tip">Confirma qué firmeza prefiere antes de cotizar.</span></article>
+            <article class="catalog-card"><span class="catalog-tag">COLCHONES · FIRME</span><h3>Mayor soporte</h3><p>Una alternativa más firme para quienes duermen boca arriba o boca abajo.</p><span class="catalog-tip">Cotiza según tamaño y modelo disponible.</span></article>
+            <article class="catalog-card"><span class="catalog-tag">CABECERAS · CLÁSICA</span><h3>Capitonada</h3><p>Botones y pliegues en rombo para un acabado clásico con presencia.</p><span class="catalog-tip">Confirma ancho y altura para cotizar.</span></article>
+            <article class="catalog-card"><span class="catalog-tag">CABECERAS · CONTEMPORÁNEA</span><h3>Lisa curva</h3><p>Una silueta redondeada y superficie limpia que se puede tapizar en distintas telas.</p><span class="catalog-tip">Pregunta por tela, color y acabado.</span></article>
+            <article class="catalog-card"><span class="catalog-tag">CABECERAS · DISEÑO</span><h3>Canal o cuadros</h3><p>Canales verticales para dar altura visual, o paneles en cuadros para un estilo moderno.</p><span class="catalog-tip">Valida el diseño final con el cliente.</span></article>
+          </div>
+          <div class="catalog-footer"><span>Tamaños: Individual, Matrimonial, Queen y King. Verifica precio y disponibilidad en la tienda.</span><a class="text-link" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/" target="_blank" rel="noopener noreferrer">Consultar tienda en línea ↗</a></div>
+        </div>
+      </section>
+      <section id="list-page" class="hidden">
+        <div class="panel">
+          <div class="panel-head"><div><h2 id="list-title"></h2><p id="list-subtitle"></p></div><button id="list-add" class="button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button></div>
+          <div id="records-list" class="table-scroll"></div>
+        </div>
+      </section>
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog id="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div><h2 id="dialog-title">Nuevo registro</h2><p id="dialog-subtitle">La información se comparte con los asesores autorizados.</p></div>
+      <button class="close-dialog" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <form id="record-form" class="dialog-form">
+      <div id="dialog-fields" class="dialog-grid"></div>
+      <div class="dialog-actions"><button class="button button-light close-dialog" type="button">Cancelar</button><button id="save-record" class="button" type="submit">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Replace these with the project's public URL and publishable/anon key. Never use a service-role key here.
+    const SUPABASE_URL = "PEGA_AQUI_URL_DEL_PROYECTO";
+    const SUPABASE_PUBLIC_KEY = "PEGA_AQUI_CLAVE_PUBLICA";
+
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+    const screens = ["#setup-screen", "#auth-screen", "#password-screen", "#workspace"];
+    const tables = { prospectos: "leads", cotizaciones: "quotes", ventas: "sales" };
+    const statuses = {
+      prospectos: ["Nuevo", "Contactado", "Cotización enviada", "Ganado", "Perdido"],
+      cotizaciones: ["Borrador", "Enviada", "Aceptada", "Rechazada"]
+    };
+    let client;
+    let currentUser;
+    let activePage = "inicio";
+    let toastTimer;
+    let authFlowNeedsPassword = new URLSearchParams(location.search).has("code")
+      || ["invite", "recovery", "signup"].includes(new URLSearchParams(location.hash.slice(1)).get("type"));
+
+    function showScreen(selector) {
+      screens.forEach((screen) => $(screen).classList.toggle("hidden", screen !== selector));
+    }
+
+    function showMessage(element, message, isError) {
+      element.textContent = message;
+      element.classList.remove("hidden");
+      element.classList.toggle("error", Boolean(isError));
+    }
+
+    function showToast(message, isError) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.toggle("error", Boolean(isError));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 5000);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(Number(value) || 0);
+    }
+
+    function dateLabel(value) {
+      if (!value) return "—";
+      const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+      return Number.isNaN(date.getTime()) ? "—" : new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric" }).format(date);
+    }
+
+    function fieldMarkup({ name, label, type = "text", required = false, options, wide = false, placeholder = "", min, step }) {
+      const id = `record-${name}`;
+      const wideClass = wide ? " wide" : "";
+      const requiredAttr = required ? " required" : "";
+      if (options) {
+        return `<div class="${wideClass.trim()}"><label class="label" for="${id}">${label}</label><select id="${id}" name="${name}"${requiredAttr}><option value="">Selecciona</option>${options.map((option) => `<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`).join("")}</select></div>`;
+      }
+      const extra = `${min ? ` min="${escapeHtml(min)}"` : ""}${step ? ` step="${escapeHtml(step)}"` : ""}`;
+      const control = type === "textarea"
+        ? `<textarea id="${id}" name="${name}" placeholder="${escapeHtml(placeholder)}"></textarea>`
+        : `<input id="${id}" name="${name}" type="${type}"${requiredAttr}${extra} placeholder="${escapeHtml(placeholder)}">`;
+      return `<div class="${wideClass.trim()}"><label class="label" for="${id}">${label}</label>${control}</div>`;
+    }
+
+    function openRecordDialog(kind) {
+      const config = {
+        prospectos: {
+          title: "Nuevo prospecto",
+          fields: [
+            { name: "name", label: "Nombre del cliente", required: true, placeholder: "Nombre completo" },
+            { name: "phone", label: "Teléfono", type: "tel", placeholder: "Número de contacto" },
+            { name: "product", label: "Producto de interés", required: true, options: ["Colchón", "Cama", "Cabecera a medida", "Recámara completa", "Otro"] },
+            { name: "size", label: "Tamaño", options: ["Individual", "Matrimonial", "Queen", "King", "Por definir"] },
+            { name: "status", label: "Etapa", required: true, options: statuses.prospectos },
+            { name: "next_followup", label: "Próximo seguimiento", type: "date" },
+            { name: "notes", label: "Notas", type: "textarea", wide: true, placeholder: "Preferencias, dudas o acuerdos..." }
+          ],
+        },
+        cotizaciones: {
+          title: "Nueva cotización",
+          fields: [
+            { name: "customer_name", label: "Nombre del cliente", required: true, placeholder: "Nombre completo" },
+            { name: "product", label: "Producto", required: true, options: ["Colchón", "Cama", "Cabecera a medida", "Recámara completa", "Otro"] },
+            { name: "size", label: "Tamaño", options: ["Individual", "Matrimonial", "Queen", "King", "Por definir"] },
+            { name: "amount", label: "Importe (MXN)", type: "number", min: "0", step: "0.01", placeholder: "0.00" },
+            { name: "status", label: "Estado", required: true, options: statuses.cotizaciones },
+            { name: "details", label: "Detalle de la cotización", type: "textarea", wide: true, placeholder: "Modelo, tela, medidas o condiciones..." }
+          ],
+        },
+        ventas: {
+          title: "Registrar venta",
+          fields: [
+            { name: "customer_name", label: "Nombre del cliente", required: true, placeholder: "Nombre completo" },
+            { name: "product", label: "Producto vendido", required: true, options: ["Colchón", "Cama", "Cabecera a medida", "Recámara completa", "Otro"] },
+            { name: "amount", label: "Importe de venta (MXN)", type: "number", required: true, min: "0", step: "0.01", placeholder: "0.00" },
+            { name: "commission", label: "Comisión (MXN)", type: "number", min: "0", step: "0.01", placeholder: "0.00" },
+            { name: "sale_date", label: "Fecha de venta", type: "date", required: true }
+          ],
+        }
+      }[kind];
+      if (!config) return;
+      $("#record-form").dataset.kind = kind;
+      $("#dialog-title").textContent = config.title;
+      $("#dialog-fields").innerHTML = config.fields.map(fieldMarkup).join("");
+      const status = $("#dialog-fields").querySelector('[name="status"]');
+      if (status) status.value = kind === "prospectos" ? "Nuevo" : "Borrador";
+      const dateInput = $("#dialog-fields").querySelector('[name="sale_date"]');
+      if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+      $("#record-dialog").showModal();
+    }
+
+    function setBusy(button, busy, text) {
+      if (busy) {
+        button.dataset.originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = text;
+      } else {
+        button.disabled = false;
+        if (button.dataset.originalText) button.textContent = button.dataset.originalText;
+      }
+    }
+
+    async function signIn(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = $("#login-button");
+      const message = $("#auth-message");
+      message.classList.add("hidden");
+      setBusy(button, true, "Validando acceso...");
+      const values = new FormData(form);
+      const { error } = await client.auth.signInWithPassword({ email: values.get("email"), password: values.get("password") });
+      setBusy(button, false);
+      if (error) showMessage(message, error.message, true);
+    }
+
+    async function sendPasswordReset() {
+      const email = $("#login-email").value.trim();
+      const message = $("#auth-message");
+      if (!email) {
+        showMessage(message, "Escribe el correo de tu cuenta para enviarte el enlace de recuperación.", true);
+        $("#login-email").focus();
+        return;
+      }
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}${location.pathname}` });
+      showMessage(message, error ? error.message : "Si el correo está autorizado, recibirás un enlace para restablecer la contraseña.", Boolean(error));
+    }
+
+    async function saveNewPassword(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      const message = $("#password-message");
+      setBusy(button, true, "Guardando...");
+      const values = new FormData(form);
+      const { error } = await client.auth.updateUser({ password: values.get("password") });
+      setBusy(button, false);
+      if (error) {
+        showMessage(message, error.message, true);
+        return;
+      }
+      authFlowNeedsPassword = false;
+      form.reset();
+      await openWorkspace(currentUser);
+      showToast("Contraseña actualizada.");
+    }
+
+    async function signOut() {
+      const { error } = await client.auth.signOut();
+      if (error) showToast(error.message, true);
+      else showScreen("#auth-screen");
+    }
+
+    async function loadRows(table) {
+      const { data, error } = await client.from(table).select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+      return data || [];
+    }
+
+    function renderRows(kind, rows, limit) {
+      const data = typeof limit === "number" ? rows.slice(0, limit) : rows;
+      if (!data.length) return `<div class="empty"><strong>Aún no hay registros</strong>Agrega el primero para comenzar el seguimiento.</div>`;
+      let columns;
+      let rowMarkup;
+      if (kind === "prospectos") {
+        columns = ["Cliente", "Interés", "Tamaño", "Etapa", "Seguimiento", "Acciones"];
+        rowMarkup = (row) => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.product)}</td><td>${escapeHtml(row.size || "—")}</td><td>${statusSelect(kind, row.id, row.status)}</td><td>${dateLabel(row.next_followup)}</td><td>${deleteButton(row.id, kind)}</td></tr>`;
+      } else if (kind === "cotizaciones") {
+        columns = ["Cliente", "Producto", "Importe", "Estado", "Creada", "Acciones"];
+        rowMarkup = (row) => `<tr><td>${escapeHtml(row.customer_name)}</td><td>${escapeHtml(row.product)}</td><td>${row.amount === null ? "—" : money(row.amount)}</td><td>${statusSelect(kind, row.id, row.status)}</td><td>${dateLabel(row.created_at)}</td><td>${deleteButton(row.id, kind)}</td></tr>`;
+      } else {
+        columns = ["Cliente", "Producto", "Importe", "Comisión", "Fecha", "Acciones"];
+        rowMarkup = (row) => `<tr><td>${escapeHtml(row.customer_name)}</td><td>${escapeHtml(row.product)}</td><td>${money(row.amount)}</td><td>${money(row.commission)}</td><td>${dateLabel(row.sale_date)}</td><td>${deleteButton(row.id, kind)}</td></tr>`;
+      }
+      return `<table><thead><tr>${columns.map((column) => `<th>${column}</th>`).join("")}</tr></thead><tbody>${data.map(rowMarkup).join("")}</tbody></table>`;
+    }
+
+    function statusSelect(kind, id, value) {
+      const options = statuses[kind] || [];
+      return `<select class="status" data-update-status="${kind}" data-id="${escapeHtml(id)}" aria-label="Actualizar etapa">${options.map((status) => `<option${status === value ? " selected" : ""}>${escapeHtml(status)}</option>`).join("")}</select>`;
+    }
+
+    function deleteButton(id, kind) {
+      return `<button type="button" class="delete-row" data-delete="${kind}" data-id="${escapeHtml(id)}" aria-label="Eliminar registro">Eliminar</button>`;
+    }
+
+    async function loadSummary() {
+      const [leads, quotes, sales] = await Promise.all([
+        loadRows("leads"), loadRows("quotes"), loadRows("sales")
+      ]);
+      $("#stat-leads").textContent = String(leads.filter((row) => !["Ganado", "Perdido"].includes(row.status)).length);
+      $("#stat-quotes").textContent = String(quotes.filter((row) => ["Borrador", "Enviada"].includes(row.status)).length);
+      $("#stat-sales").textContent = money(sales.reduce((total, row) => total + Number(row.amount || 0), 0));
+      $("#stat-commission").textContent = money(sales.reduce((total, row) => total + Number(row.commission || 0), 0));
+      $("#recent-leads").innerHTML = renderRows("prospectos", leads, 5);
+    }
+
+    function renderCurrentList(kind, rows) {
+      $("#records-list").innerHTML = renderRows(kind, rows);
+    }
+
+    async function loadPageData(page) {
+      try {
+        if (page === "inicio") {
+          await loadSummary();
+          return;
+        }
+        if (page === "catalogo") return;
+        const rows = await loadRows(tables[page]);
+        renderCurrentList(page, rows);
+      } catch (error) {
+        showToast(`No se pudieron cargar los datos. Revisa las tablas y políticas RLS de Supabase. ${error.message}`, true);
+        if (page === "inicio") $("#recent-leads").innerHTML = `<div class="empty"><strong>No se pudo cargar el resumen</strong>Revisa la configuración y las políticas de acceso en Supabase.</div>`;
+        else $("#records-list").innerHTML = `<div class="empty"><strong>No se pudieron cargar los registros</strong>Revisa la configuración y las políticas RLS de Supabase.</div>`;
+      }
+    }
+
+    async function openWorkspace(user) {
+      currentUser = user;
+      $("#user-email").textContent = user.email || "Asesor";
+      showScreen("#workspace");
+      await setPage(activePage);
+    }
+
+    async function setPage(page) {
+      activePage = page;
+      $$(".nav-button").forEach((button) => button.classList.toggle("active", button.dataset.page === page));
+      const isHome = page === "inicio";
+      const isCatalog = page === "catalogo";
+      $("#summary-page").classList.toggle("hidden", !isHome);
+      $("#catalog-page").classList.toggle("hidden", !isCatalog);
+      $("#list-page").classList.toggle("hidden", isHome || isCatalog);
+      $("#add-record").classList.toggle("hidden", isCatalog);
+      $("#add-record").querySelector("span").textContent = isHome ? "Nuevo prospecto" : "Nuevo registro";
+      const config = {
+        inicio: ["Panel del equipo", "Resumen de ventas"],
+        prospectos: ["Relación con clientes", "Prospectos"],
+        cotizaciones: ["Propuestas comerciales", "Cotizaciones"],
+        catalogo: ["Productos y estilos", "Catálogo"],
+        ventas: ["Resultados del equipo", "Ventas"]
+      }[page] || ["", ""];
+      $("#page-kicker").textContent = config[0];
+      $("#page-title").textContent = config[1];
+      $("#today").textContent = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+      if (!isHome && !isCatalog) {
+        const titles = {
+          prospectos: ["Seguimiento de prospectos", "Gestiona clientes interesados y próximos contactos."],
+          cotizaciones: ["Seguimiento de cotizaciones", "Consulta propuestas, importes y su estado."],
+          ventas: ["Ventas registradas", "Consulta ventas y comisiones capturadas por el equipo."]
+        }[page];
+        $("#list-title").textContent = titles[0];
+        $("#list-subtitle").textContent = titles[1];
+      }
+      await loadPageData(page);
+    }
+
+    async function saveRecord(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const kind = form.dataset.kind;
+      const config = {
+        prospectos: (values) => ({ name: values.name, phone: values.phone || null, product: values.product, size: values.size || null, status: values.status || "Nuevo", next_followup: values.next_followup || null, notes: values.notes || null }),
+        cotizaciones: (values) => ({ customer_name: values.customer_name, product: values.product, size: values.size || null, amount: values.amount ? Number(values.amount) : null, status: values.status || "Borrador", details: values.details || null }),
+        ventas: (values) => ({ customer_name: values.customer_name, product: values.product, amount: Number(values.amount), commission: values.commission ? Number(values.commission) : 0, sale_date: values.sale_date })
+      }[kind];
+      if (!config) return;
+      const button = $("#save-record");
+      setBusy(button, true, "Guardando...");
+      const values = Object.fromEntries(new FormData(form).entries());
+      const { error } = await client.from(tables[kind]).insert(config(values));
+      setBusy(button, false);
+      if (error) {
+        showToast(`No se pudo guardar el registro. ${error.message}`, true);
+        return;
+      }
+      $("#record-dialog").close();
+      form.reset();
+      showToast("Registro guardado y compartido con el equipo.");
+      await loadPageData(activePage);
+    }
+
+    async function updateStatus(kind, id, status) {
+      const { error } = await client.from(tables[kind]).update({ status }).eq("id", id);
+      if (error) {
+        showToast(`No se pudo actualizar el estado. ${error.message}`, true);
+        await loadPageData(activePage);
+        return;
+      }
+      showToast("Estado actualizado.");
+      await loadPageData(activePage);
+    }
+
+    async function deleteRecord(kind, id) {
+      if (!window.confirm("¿Eliminar este registro? Esta acción no se puede deshacer.")) return;
+      const { error } = await client.from(tables[kind]).delete().eq("id", id);
+      if (error) {
+        showToast(`No se pudo eliminar el registro. ${error.message}`, true);
+        return;
+      }
+      showToast("Registro eliminado.");
+      await loadPageData(activePage);
+    }
+
+    function initPortal() {
+      $("#login-form").addEventListener("submit", signIn);
+      $("#reset-password").addEventListener("click", sendPasswordReset);
+      $("#password-form").addEventListener("submit", saveNewPassword);
+      $("#signout-button").addEventListener("click", signOut);
+      $("#record-form").addEventListener("submit", saveRecord);
+      $("#add-record").addEventListener("click", () => openRecordDialog(activePage === "inicio" ? "prospectos" : activePage));
+      $("#list-add").addEventListener("click", () => openRecordDialog(activePage));
+      $$(".close-dialog").forEach((button) => button.addEventListener("click", () => $("#record-dialog").close()));
+      $("#record-dialog").addEventListener("click", (event) => {
+        if (event.target === $("#record-dialog")) $("#record-dialog").close();
+      });
+      document.addEventListener("click", (event) => {
+        const nav = event.target.closest("[data-page]");
+        if (nav) {
+          event.preventDefault();
+          setPage(nav.dataset.page);
+          return;
+        }
+        const goto = event.target.closest("[data-goto]");
+        if (goto) {
+          setPage(goto.dataset.goto);
+          return;
+        }
+        const remove = event.target.closest("[data-delete]");
+        if (remove) deleteRecord(remove.dataset.delete, remove.dataset.id);
+      });
+      document.addEventListener("change", (event) => {
+        const status = event.target.closest("[data-update-status]");
+        if (status) updateStatus(status.dataset.updateStatus, status.dataset.id, status.value);
+      });
+      client.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT") {
+          currentUser = null;
+          showScreen("#auth-screen");
+          return;
+        }
+        if (!session) return;
+        currentUser = session.user;
+        if (authFlowNeedsPassword && ["INITIAL_SESSION", "SIGNED_IN", "PASSWORD_RECOVERY"].includes(event)) {
+          $("#password-screen").classList.remove("hidden");
+          $("#auth-screen").classList.add("hidden");
+          $("#workspace").classList.add("hidden");
+          showScreen("#password-screen");
+        } else if (["INITIAL_SESSION", "SIGNED_IN"].includes(event)) {
+          setTimeout(() => openWorkspace(session.user), 0);
+        }
+      });
+    }
+
+    const isConfigured = !SUPABASE_URL.startsWith("PEGA_") && !SUPABASE_PUBLIC_KEY.startsWith("PEGA_");
+    if (!isConfigured) {
+      showScreen("#setup-screen");
+    } else if (!window.supabase) {
+      showScreen("#auth-screen");
+      showMessage($("#auth-message"), "No se pudo cargar el cliente de Supabase. Revisa tu conexión a internet e inténtalo de nuevo.", true);
+    } else {
+      try {
+        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY);
+        showScreen("#auth-screen");
+        initPortal();
+      } catch (error) {
+        showScreen("#auth-screen");
+        showMessage($("#auth-message"), `No se pudo iniciar Supabase. Revisa la URL y la clave pública configuradas. ${error.message}`, true);
+      }
+    }
+  </script>
+</body>
+</html>
