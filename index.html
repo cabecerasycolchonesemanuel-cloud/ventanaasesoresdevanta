@@ -325,6 +325,38 @@
     }
     .step h3 { margin: 2px 0 5px; font-size: 20px; }
     .step p { max-width: 490px; margin: 0; color: var(--muted); font-size: 12px; }
+    .order-section { padding: 70px 0; background: #eef1e9; }
+    .order-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 48px; }
+    .order-copy h2 { max-width: 360px; }
+    .order-copy > p:not(.eyebrow) { max-width: 370px; color: var(--muted); font-size: 13px; }
+    .order-note { margin-top: 20px; padding: 13px 15px; border-left: 2px solid var(--gold); background: rgba(255,255,255,.55); color: #5f6b61; font-size: 11px; }
+    .order-form {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 12px 35px rgba(37, 48, 39, .07);
+    }
+    .order-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .order-field { display: grid; align-content: start; gap: 6px; }
+    .order-field-wide { grid-column: 1 / -1; }
+    .order-field label { color: #475248; font-size: 11px; font-weight: 700; }
+    .order-field input, .order-field select, .order-field textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #dfe3dd;
+      border-radius: 5px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+    }
+    .order-field textarea { min-height: 75px; resize: vertical; }
+    .order-field input:focus, .order-field select:focus, .order-field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(48,72,58,.1); }
+    .order-submit { width: 100%; margin-top: 16px; cursor: pointer; }
+    .order-privacy { margin: 10px 0 0; color: #788078; text-align: center; font-size: 10px; }
     .store-banner {
       display: flex;
       align-items: center;
@@ -351,6 +383,7 @@
       .product-card { min-height: 0; }
       .headboard-grid { grid-template-columns: repeat(2, 1fr); }
       .guide-grid { grid-template-columns: 1fr; gap: 34px; }
+      .order-layout { grid-template-columns: 1fr; gap: 26px; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 34px, 450px); }
@@ -370,6 +403,10 @@
       .headboard-grid { gap: 9px; }
       .headboard-item { padding: 13px; }
       .headboard-item h3 { font-size: 17px; }
+      .order-section { padding: 51px 0; }
+      .order-form { padding: 18px 15px; }
+      .order-fields { grid-template-columns: 1fr; }
+      .order-field-wide { grid-column: auto; }
       .store-banner { align-items: flex-start; flex-direction: column; padding: 24px 21px; }
       .store-banner h2 { font-size: 26px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
@@ -391,6 +428,7 @@
       <a href="#productos">Productos</a>
       <a href="#cabeceras">Cabeceras</a>
       <a href="#guia">Guía de venta</a>
+      <a href="#pedido">Hacer pedido</a>
       <a class="nav-store" href="https://cabecerasycolchonesemanuel-cloud.github.io/CamasEmanuel/" target="_blank" rel="noopener noreferrer">Abrir tienda ↗</a>
     </nav>
   </header>
@@ -509,6 +547,72 @@
       </div>
     </section>
 
+    <section class="order-section" id="pedido" aria-labelledby="order-title">
+      <div class="wrap order-layout">
+        <div class="order-copy">
+          <p class="eyebrow">Atención al cliente</p>
+          <h2 id="order-title">Prepara una solicitud de pedido.</h2>
+          <p>Completa los datos del cliente y del producto. Se abrirá WhatsApp con el mensaje listo para enviar al equipo de ventas.</p>
+          <p class="order-note">Este formulario no guarda información ni confirma una compra. El equipo revisará disponibilidad, precio y detalles del pedido por WhatsApp.</p>
+        </div>
+        <form class="order-form" id="order-form">
+          <div class="order-fields">
+            <div class="order-field">
+              <label for="advisor-name">Nombre del asesor</label>
+              <input id="advisor-name" name="advisor" autocomplete="name" required placeholder="Tu nombre">
+            </div>
+            <div class="order-field">
+              <label for="customer-name">Nombre del cliente</label>
+              <input id="customer-name" name="customer" required placeholder="Nombre del cliente">
+            </div>
+            <div class="order-field">
+              <label for="customer-phone">Teléfono del cliente (opcional)</label>
+              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="Número de contacto">
+            </div>
+            <div class="order-field">
+              <label for="product-type">Producto</label>
+              <select id="product-type" name="product" required>
+                <option value="" selected disabled>Selecciona un producto</option>
+                <option>Colchón</option>
+                <option>Cama</option>
+                <option>Cabecera a medida</option>
+                <option>Recámara completa</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="order-field">
+              <label for="bed-size">Tamaño (si aplica)</label>
+              <select id="bed-size" name="size">
+                <option value="">Por definir</option>
+                <option>Individual</option>
+                <option>Matrimonial</option>
+                <option>Queen</option>
+                <option>King</option>
+                <option>Otro tamaño</option>
+              </select>
+            </div>
+            <div class="order-field">
+              <label for="headboard-style">Estilo de cabecera (si aplica)</label>
+              <select id="headboard-style" name="style">
+                <option value="">No aplica / Por definir</option>
+                <option>Capitonada</option>
+                <option>Lisa curva</option>
+                <option>Canal vertical</option>
+                <option>De cuadros</option>
+                <option>Otro diseño</option>
+              </select>
+            </div>
+            <div class="order-field order-field-wide">
+              <label for="order-details">Detalles: firmeza, tela, color, medidas o notas</label>
+              <textarea id="order-details" name="details" placeholder="Agrega la información que ayudará a preparar la cotización..."></textarea>
+            </div>
+          </div>
+          <button class="button order-submit" type="submit">Preparar pedido por WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="order-privacy">Los datos se incluyen únicamente en el mensaje que tú eliges enviar por WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+
     <section class="wrap" aria-label="Tienda en línea">
       <div class="store-banner">
         <div><h2>¿Necesitas revisar un producto?</h2><p>Abre la tienda para consultar la información disponible y continuar la atención.</p></div>
@@ -526,5 +630,28 @@
       </nav>
     </div>
   </footer>
+  <script>
+    document.querySelector("#order-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const order = new FormData(form);
+      const message = [
+        "Hola, quiero preparar una solicitud de pedido.",
+        `Asesor: ${order.get("advisor")}`,
+        `Cliente: ${order.get("customer")}`,
+        order.get("phone") ? `Teléfono del cliente: ${order.get("phone")}` : "",
+        `Producto: ${order.get("product")}`,
+        `Tamaño: ${order.get("size") || "Por definir / No aplica"}`,
+        `Estilo de cabecera: ${order.get("style") || "Por definir / No aplica"}`,
+        order.get("details") ? `Detalles: ${order.get("details")}` : ""
+      ].filter(Boolean).join("\n");
+      const whatsappUrl = `https://wa.me/9618144712?text=${encodeURIComponent(message)}`;
+      const whatsappWindow = window.open(whatsappUrl, "_blank");
+      if (whatsappWindow) whatsappWindow.opener = null;
+      else window.location.assign(whatsappUrl);
+    });
+  </script>
 </body>
 </html>
